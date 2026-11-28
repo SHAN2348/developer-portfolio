@@ -8,6 +8,7 @@ import ProjectsSection from "../sections/ProjectsSection";
 import SkillsSection from "../sections/SkillsSection";
 import EducationSection from "../sections/EducationSection";
 import ExperienceSection from "../sections/ExperienceSection";
+import AchievementsSection from "../sections/AchievementsSection";
 import {
   getPublishedSections,
   findSectionByType,
@@ -15,6 +16,7 @@ import {
   getSkills,
   getEducation,
   getExperience,
+  getAchievements,
 } from "../services/portfolioService";
 
 function PortfolioPage() {
@@ -25,6 +27,7 @@ function PortfolioPage() {
   const [skills, setSkills] = useState([]);
   const [education, setEducation] = useState([]);
   const [experience, setExperience] = useState([]);
+  const [achievements, setAchievements] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -65,6 +68,12 @@ function PortfolioPage() {
       } catch (error) {
         console.error("Could not load experience:", error);
       }
+
+      try {
+        setAchievements(await getAchievements());
+      } catch (error) {
+        console.error("Could not load achievements:", error);
+      }
     }
 
     loadPortfolioData();
@@ -96,6 +105,10 @@ function PortfolioPage() {
 
         <RevealOnScroll>
           <ExperienceSection experiences={experience} />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <AchievementsSection achievements={achievements} />
         </RevealOnScroll>
       </main>
     </div>

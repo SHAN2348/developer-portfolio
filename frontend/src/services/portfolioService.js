@@ -37,3 +37,9 @@ export async function getExperience() {
   const response = await api.get("/experience/");
   return response.data.experiences;
 }
+
+// Fetch all achievements from the public API.
+export async function getAchievements() {
+  const response = await api.get("/achievements/");
+  return response.data.achievements;
+}
