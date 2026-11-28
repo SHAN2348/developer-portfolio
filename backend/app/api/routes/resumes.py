@@ -3,6 +3,7 @@ from app.core.dependencies import get_current_admin
 from app.schemas.resume import ResumeCreate, ResumeUpdate
 from app.services import resume_service
 from app.services.cloudinary_service import upload_pdf, delete_pdf
+from pydantic import ValidationError
 
 router = APIRouter(prefix="/api/resumes", tags=["Resumes"])
 
@@ -34,10 +35,16 @@ async def upload_new_resume(
     file: UploadFile = File(...),
     admin_id: str = Depends(get_current_admin)
 ):
-    resume_data = ResumeCreate(
-        title=title,
-        display_order=display_order
-    )
+    try:
+        resume_data = ResumeCreate(
+            title=title,
+            display_order=display_order
+        )
+    except ValidationError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid resume details. Check the title and display order."
+        )
 
     try:
         uploaded_pdf = await upload_pdf(

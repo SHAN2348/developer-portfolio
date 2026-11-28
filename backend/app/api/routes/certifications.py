@@ -7,6 +7,7 @@ from fastapi import (
     Form,
     status
 )
+from pydantic import ValidationError
 
 from app.core.dependencies import get_current_admin
 
@@ -81,12 +82,18 @@ async def create_new_certification(
     file: UploadFile = File(...),
     admin_id: str = Depends(get_current_admin)
 ):
-    certification_data = CertificationCreate(
-        title=title,
-        issuing_organization=issuing_organization,
-        issue_date=issue_date,
-        display_order=display_order
-    )
+    try:
+        certification_data = CertificationCreate(
+            title=title,
+            issuing_organization=issuing_organization,
+            issue_date=issue_date,
+            display_order=display_order
+        )
+    except ValidationError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid certification details. Check the title, organization, and display order."
+        )
 
     if file.content_type != "application/pdf":
         raise HTTPException(
