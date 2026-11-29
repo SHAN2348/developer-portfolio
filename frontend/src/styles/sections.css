@@ -286,3 +286,39 @@
 .timeline-text {
   white-space: pre-line;
 }
+
+.certifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.certification-item {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--glass-border);
+}
+
+.certification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.certificate-frame {
+  width: 100%;
+  height: 560px;
+  margin-top: 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .certificate-frame {
+    height: 420px;
+  }
+}

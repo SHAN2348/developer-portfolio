@@ -43,3 +43,9 @@ export async function getAchievements() {
   const response = await api.get("/achievements/");
   return response.data.achievements;
 }
+
+// Fetch all published certifications from the public API.
+export async function getCertifications() {
+  const response = await api.get("/certifications/");
+  return response.data.certifications;
+}
