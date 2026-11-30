@@ -49,3 +49,23 @@ export async function getCertifications() {
   const response = await api.get("/certifications/");
   return response.data.certifications;
 }
+
+// Fetch the published resumes. The Resume section must be published for items to appear.
+export async function getResumes() {
+  const response = await api.get("/resumes/");
+  return response.data.resumes;
+}
+
+// Fetch public contact details.
+// The API returns 404 while the Contact section is unpublished, so we return null instead.
+export async function getContact() {
+  try {
+    const response = await api.get("/contact/");
+    return response.data;
+  } catch (error) {
+    if (error.response?.status === 404) {
+      return null;
+    }
+    throw error;
+  }
+}

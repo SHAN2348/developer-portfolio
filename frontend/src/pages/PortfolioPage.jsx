@@ -10,6 +10,8 @@ import EducationSection from "../sections/EducationSection";
 import ExperienceSection from "../sections/ExperienceSection";
 import CertificationsSection from "../sections/CertificationsSection";
 import AchievementsSection from "../sections/AchievementsSection";
+import ResumeSection from "../sections/ResumeSection";
+import ContactSection from "../sections/ContactSection";
 import {
   getPublishedSections,
   findSectionByType,
@@ -19,6 +21,8 @@ import {
   getExperience,
   getCertifications,
   getAchievements,
+  getResumes,
+  getContact,
 } from "../services/portfolioService";
 
 function PortfolioPage() {
@@ -31,6 +35,8 @@ function PortfolioPage() {
   const [experience, setExperience] = useState([]);
   const [certifications, setCertifications] = useState([]);
   const [achievements, setAchievements] = useState([]);
+  const [resumes, setResumes] = useState([]);
+  const [contact, setContact] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -83,6 +89,18 @@ function PortfolioPage() {
       } catch (error) {
         console.error("Could not load achievements:", error);
       }
+
+      try {
+        setResumes(await getResumes());
+      } catch (error) {
+        console.error("Could not load resumes:", error);
+      }
+
+      try {
+        setContact(await getContact());
+      } catch (error) {
+        console.error("Could not load contact details:", error);
+      }
     }
 
     loadPortfolioData();
@@ -122,6 +140,14 @@ function PortfolioPage() {
 
         <RevealOnScroll>
           <AchievementsSection achievements={achievements} />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <ResumeSection resumes={resumes} />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <ContactSection contact={contact} />
         </RevealOnScroll>
       </main>
     </div>
