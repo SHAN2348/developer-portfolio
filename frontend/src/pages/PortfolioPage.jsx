@@ -93,7 +93,7 @@ function PortfolioPage() {
   return (
     <div id="top">
       <Navbar visitorName={visitorName} />
-      <main style={{ padding: "0 1.5rem 2rem", maxWidth: "1200px", margin: "0 auto" }}>
+      <main className="portfolio-main">
         <HeroSection visitorName={visitorName} />
 
         <RevealOnScroll>

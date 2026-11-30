@@ -2,7 +2,7 @@ import { useState } from "react";
 import "../../styles/navbar.css";
 
 // Section links in the order they appear on the page.
-// The id must match the id on each section later (for example <section id="projects">).
+// The id must match the id on each section (for example <section id="projects">).
 const NAV_LINKS = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
@@ -23,31 +23,31 @@ function Navbar({ visitorName }) {
   }
 
   return (
-    <header className="navbar">
-      <div className="navbar-inner">
-        <a href="#top" className="navbar-brand" onClick={closeMenu}>
+    <aside className="sidebar">
+      <div className="sidebar-top">
+        <a href="#top" className="sidebar-brand" onClick={closeMenu}>
           {visitorName ? `Hi, ${visitorName}` : "Portfolio"}
         </a>
 
         <button
           type="button"
-          className="navbar-toggle"
+          className="sidebar-toggle"
           aria-label="Toggle navigation menu"
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((previous) => !previous)}
         >
           {isMenuOpen ? "Close" : "Menu"}
         </button>
-
-        <nav className={`navbar-links ${isMenuOpen ? "navbar-links-open" : ""}`}>
-          {NAV_LINKS.map((link) => (
-            <a key={link.id} href={`#${link.id}`} onClick={closeMenu}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
       </div>
-    </header>
+
+      <nav className={`sidebar-links ${isMenuOpen ? "sidebar-links-open" : ""}`}>
+        {NAV_LINKS.map((link) => (
+          <a key={link.id} href={`#${link.id}`} onClick={closeMenu}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </aside>
   );
 }
 
