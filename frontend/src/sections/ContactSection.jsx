@@ -2,14 +2,6 @@ import { useState } from "react";
 import "../styles/sections.css";
 import { sendContactMessage } from "../services/contactService";
 
-const CONTACT_FIELDS = [
-  { key: "email", label: "Email", href: (value) => `mailto:${value}` },
-  { key: "phone", label: "Phone", href: (value) => `tel:${value}` },
-  { key: "location", label: "Location" },
-  { key: "linkedin", label: "LinkedIn", external: true },
-  { key: "github", label: "GitHub", external: true },
-];
-
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 
 function ContactSection({ contact }) {
@@ -21,9 +13,6 @@ function ContactSection({ contact }) {
   if (!contact) {
     return null;
   }
-
-  // Show only the details you've filled in
-  const visibleFields = CONTACT_FIELDS.filter((field) => contact[field.key]);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -59,25 +48,6 @@ function ContactSection({ contact }) {
   return (
     <section id="contact" className="glass-panel portfolio-section">
       <h2 className="section-title">Contact</h2>
-
-      {visibleFields.length > 0 && (
-        <ul className="contact-details">
-          {visibleFields.map((field) => (
-            <li key={field.key} className="contact-item">
-              <span className="contact-label">{field.label}</span>
-              {field.external ? (
-                <a href={contact[field.key]} target="_blank" rel="noopener noreferrer">
-                  {contact[field.key]}
-                </a>
-              ) : field.href ? (
-                <a href={field.href(contact[field.key])}>{contact[field.key]}</a>
-              ) : (
-                <span>{contact[field.key]}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
 
       <form className="contact-form" onSubmit={handleSubmit}>
         <input

@@ -6,6 +6,7 @@ import AdminDashboardPage from "./pages/AdminDashboardPage";
 import AdminVisitorsPage from "./pages/AdminVisitorsPage";
 import AdminMessagesPage from "./pages/AdminMessagesPage";
 import AdminCollectionPage from "./components/admin/AdminCollectionPage";
+import AdminContactPage from "./pages/AdminContactPage";
 import { educationEditor } from "./config/adminEditors/educationEditor";
 import { experienceEditor } from "./config/adminEditors/experienceEditor";
 import { skillsEditor } from "./config/adminEditors/skillsEditor";
@@ -13,6 +14,7 @@ import { achievementsEditor } from "./config/adminEditors/achievementsEditor";
 import SingleSectionEditor from "./components/admin/SingleSectionEditor";
 import { heroEditor } from "./config/adminEditors/heroEditor";
 import { aboutEditor } from "./config/adminEditors/aboutEditor";
+import { projectsEditor } from "./config/adminEditors/projectsEditor";
 import NotFoundPage from "./pages/NotFoundPage";
 import DepthBackground from "./components/common/DepthBackground";
 
@@ -50,6 +52,12 @@ function App() {
                 <Route
                   path="/admin/about"
                   element={<SingleSectionEditor config={aboutEditor} />}
+                />
+                
+                <Route path="/admin/contact" element={<AdminContactPage />} />
+                <Route
+                  path="/admin/projects"
+                  element={<AdminCollectionPage config={projectsEditor} />}
                 />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

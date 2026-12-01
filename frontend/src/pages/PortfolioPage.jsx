@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
+import SiteFooter from "../components/layout/SiteFooter";
 import RevealOnScroll from "../components/common/RevealOnScroll";
 import HeroSection from "../sections/HeroSection";
 import AboutSection from "../sections/AboutSection";
@@ -106,13 +107,15 @@ function PortfolioPage() {
     loadPortfolioData();
   }, []);
 
+  const heroSection = findSectionByType(sections, "hero");
+  const heroName = heroSection?.content?.name || "";
   const aboutSection = findSectionByType(sections, "about");
 
   return (
     <div id="top">
       <Navbar visitorName={visitorName} />
       <main className="portfolio-main">
-        <HeroSection visitorName={visitorName} />
+        <HeroSection visitorName={visitorName} section={heroSection} />
 
         <RevealOnScroll>
           <AboutSection section={aboutSection} />
@@ -150,6 +153,8 @@ function PortfolioPage() {
           <ContactSection contact={contact} />
         </RevealOnScroll>
       </main>
+
+      <SiteFooter contact={contact} name={heroName} />
     </div>
   );
 }

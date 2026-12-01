@@ -15,6 +15,9 @@ function formFromRecord(fields, record) {
     fields.map((field) => {
       const value = record[field.name];
       if (field.type === "checkbox") return [field.name, Boolean(value)];
+      if (field.type === "list") {
+        return [field.name, Array.isArray(value) ? value.join(", ") : ""];
+      }
       return [field.name, value === null || value === undefined ? "" : String(value)];
     })
   );
@@ -27,6 +30,13 @@ function payloadFromForm(fields, form) {
     const raw = form[field.name];
     if (field.type === "checkbox") {
       payload[field.name] = Boolean(raw);
+      continue;
+    }
+    if (field.type === "list") {
+      payload[field.name] = String(raw ?? "")
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
       continue;
     }
     const isEmpty = raw === undefined || raw === null || String(raw).trim() === "";
@@ -49,7 +59,7 @@ function getErrorText(error) {
 function AdminCollectionPage({ config }) {
   const navigate = useNavigate();
   const api = useMemo(
-    () => createCollectionApi(config.basePath, config.listKey),
+    () => createCollectionApi(config.basePath, config.listKey, config.listPath),
     [config]
   );
 
@@ -233,7 +243,7 @@ function AdminCollectionPage({ config }) {
                   ) : (
                     <input
                       type={
-                        field.type === "number" || field.type === "date"
+                        ["number", "date", "url"].includes(field.type)
                           ? field.type
                           : "text"
                       }
