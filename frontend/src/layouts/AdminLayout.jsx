@@ -5,14 +5,16 @@ import "../styles/dashboard.css";
 // "ready: false" items show as "Soon" until their pages are built
 const NAV_ITEMS = [
   { label: "Overview", path: "/admin/dashboard", ready: true },
-  { label: "Visitors", ready: false },
-  { label: "Messages", ready: false },
+  { label: "Hero", path: "/admin/hero", ready: true },
+  { label: "About", path: "/admin/about", ready: true },
+  { label: "Visitors", path: "/admin/visitors", ready: true },
+  { label: "Messages", path: "/admin/messages", ready: true },
   { label: "Projects", ready: false },
-  { label: "Skills", ready: false },
-  { label: "Education", ready: false },
-  { label: "Experience", ready: false },
+  { label: "Skills", path: "/admin/skills", ready: true },
+  { label: "Education", path: "/admin/education", ready: true },
+  { label: "Experience", path: "/admin/experience", ready: true },
   { label: "Certifications", ready: false },
-  { label: "Achievements", ready: false },
+  { label: "Achievements", path: "/admin/achievements", ready: true },
   { label: "Resume", ready: false },
   { label: "Contact", ready: false },
 ];

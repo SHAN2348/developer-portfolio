@@ -28,3 +28,12 @@ export async function getContactMessages() {
   const response = await api.get("/contact-messages/admin");
   return response.data.messages;
 }
+
+
+export async function markMessageAsRead(messageId) {
+  await api.patch(`/contact-messages/${messageId}/read`);
+}
+
+export async function deleteMessage(messageId) {
+  await api.delete(`/contact-messages/${messageId}`);
+}
