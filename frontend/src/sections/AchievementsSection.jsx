@@ -1,6 +1,6 @@
 import "../styles/sections.css";
 
-function AchievementsSection({ achievements }) {
+function AchievementsSection({ achievements, title }) {
   // Hide the whole section until real achievements exist
   if (!achievements || achievements.length === 0) {
     return null;
@@ -11,7 +11,7 @@ function AchievementsSection({ achievements }) {
 
   return (
     <section id="achievements" className="glass-panel portfolio-section">
-      <h2 className="section-title">Achievements</h2>
+      <h2 className="section-title">{title}</h2>
 
       <div className="projects-grid">
         {sorted.map((item) => (

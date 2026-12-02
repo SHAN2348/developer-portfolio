@@ -14,7 +14,7 @@ function groupByCategory(skills) {
   }, {});
 }
 
-function SkillsSection({ skills }) {
+function SkillsSection({ skills, title }) {
   // Hide the whole section until real skills are added in the admin panel
   if (!skills || skills.length === 0) {
     return null;
@@ -24,7 +24,7 @@ function SkillsSection({ skills }) {
 
   return (
     <section id="skills" className="glass-panel portfolio-section">
-      <h2 className="section-title">Skills</h2>
+      <h2 className="section-title">{title}</h2>
 
       <div className="skills-groups">
         {Object.entries(groups).map(([category, items]) => (

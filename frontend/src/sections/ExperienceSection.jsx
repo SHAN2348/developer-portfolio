@@ -8,7 +8,7 @@ function formatPeriod(item) {
   return item.end_date ? `${item.start_date} – ${item.end_date}` : item.start_date;
 }
 
-function ExperienceSection({ experiences }) {
+function ExperienceSection({ experiences, title }) {
   // Hide the whole section until real experience records exist
   if (!experiences || experiences.length === 0) {
     return null;
@@ -19,7 +19,7 @@ function ExperienceSection({ experiences }) {
 
   return (
     <section id="experience" className="glass-panel portfolio-section">
-      <h2 className="section-title">Experience</h2>
+      <h2 className="section-title">{title}</h2>
 
       <ol className="timeline">
         {sorted.map((item) => (

@@ -1,6 +1,6 @@
 import "../styles/sections.css";
 
-function CertificationsSection({ certifications }) {
+function CertificationsSection({ certifications, title }) {
   // Hide the whole section until real certifications exist
   if (!certifications || certifications.length === 0) {
     return null;
@@ -11,7 +11,7 @@ function CertificationsSection({ certifications }) {
 
   return (
     <section id="certifications" className="glass-panel portfolio-section">
-      <h2 className="section-title">Certifications</h2>
+      <h2 className="section-title">{title}</h2>
 
       <div className="certifications-list">
         {sorted.map((item) => (

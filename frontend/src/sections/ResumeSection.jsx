@@ -1,6 +1,6 @@
 import "../styles/sections.css";
 
-function ResumeSection({ resumes }) {
+function ResumeSection({ resumes, title }) {
   // Hide the whole section until a resume is published
   if (!resumes || resumes.length === 0) {
     return null;
@@ -12,7 +12,7 @@ function ResumeSection({ resumes }) {
 
   return (
     <section id="resume" className="glass-panel portfolio-section">
-      <h2 className="section-title">Resume</h2>
+      <h2 className="section-title">{title}</h2>
 
       <div className="certification-item">
         <div className="certification-header">

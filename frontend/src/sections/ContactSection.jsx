@@ -4,7 +4,7 @@ import { sendContactMessage } from "../services/contactService";
 
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 
-function ContactSection({ contact }) {
+function ContactSection({ contact, title }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState({ type: "", text: "" });
   const [isSending, setIsSending] = useState(false);
@@ -47,7 +47,7 @@ function ContactSection({ contact }) {
 
   return (
     <section id="contact" className="glass-panel portfolio-section">
-      <h2 className="section-title">Contact</h2>
+      <h2 className="section-title">{title}</h2>
 
       <form className="contact-form" onSubmit={handleSubmit}>
         <input

@@ -5,7 +5,7 @@ function formatYears(startYear, endYear) {
   return endYear ? `${startYear} – ${endYear}` : `${startYear} – Present`;
 }
 
-function EducationSection({ education }) {
+function EducationSection({ education, title }) {
   // Hide the whole section until real education records exist
   if (!education || education.length === 0) {
     return null;
@@ -16,7 +16,7 @@ function EducationSection({ education }) {
 
   return (
     <section id="education" className="glass-panel portfolio-section">
-      <h2 className="section-title">Education</h2>
+      <h2 className="section-title">{title}</h2>
 
       <ol className="timeline">
         {sorted.map((item) => (
