@@ -25,6 +25,7 @@ class ProjectResponse(BaseModel):
     live_url: HttpUrl | None = None
     github_url: HttpUrl | None = None
     featured: bool = False
+    image_url: str | None = None
 
 
 class ProjectListResponse(BaseModel):

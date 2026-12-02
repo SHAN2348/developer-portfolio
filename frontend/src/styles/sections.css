@@ -394,3 +394,34 @@
   margin-top: 0.75rem;
   color: #b91c1c;
 }
+
+
+.project-cover-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.project-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-cover {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-cover {
+    transition: none;
+  }
+
+  .project-card:hover .project-cover {
+    transform: none;
+  }
+}

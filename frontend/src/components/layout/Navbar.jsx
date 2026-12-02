@@ -1,26 +1,31 @@
 import { useState } from "react";
 import "../../styles/navbar.css";
 
-// Section links in the order they appear on the page.
-// The id must match the id on each section (for example <section id="projects">).
-const NAV_LINKS = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
-  { id: "experience", label: "Experience" },
-  { id: "certifications", label: "Certifications" },
-  { id: "achievements", label: "Achievements" },
-  { id: "resume", label: "Resume" },
-  { id: "contact", label: "Contact" },
+// Nav order follows the page. A link appears only when its section is published.
+// Each section on the page has an id equal to its type (for example id="projects").
+const NAV_ORDER = [
+  "about",
+  "projects",
+  "skills",
+  "education",
+  "experience",
+  "certifications",
+  "achievements",
+  "resume",
+  "contact",
 ];
 
-function Navbar({ visitorName }) {
+function Navbar({ visitorName, sections = [] }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   function closeMenu() {
     setIsMenuOpen(false);
   }
+
+  // Labels come from the section titles in admin
+  const links = NAV_ORDER.map((type) => sections.find((item) => item.section_type === type))
+    .filter(Boolean)
+    .map((section) => ({ id: section.section_type, label: section.title }));
 
   return (
     <aside className="sidebar">
@@ -41,7 +46,7 @@ function Navbar({ visitorName }) {
       </div>
 
       <nav className={`sidebar-links ${isMenuOpen ? "sidebar-links-open" : ""}`}>
-        {NAV_LINKS.map((link) => (
+        {links.map((link) => (
           <a key={link.id} href={`#${link.id}`} onClick={closeMenu}>
             {link.label}
           </a>

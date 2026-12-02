@@ -102,3 +102,37 @@ async def patch_project(project_id: str, project_data: dict):
     )
 
     return result.matched_count > 0
+
+
+async def set_project_image(project_id: str, image_url: str, public_id: str):
+    try:
+        object_id = ObjectId(project_id)
+    except InvalidId:
+        return False
+
+    result = await database.database["projects"].update_one(
+        {"_id": object_id},
+        {"$set": {
+            "image_url": image_url,
+            "cloudinary_public_id": public_id
+        }}
+    )
+
+    return result.matched_count > 0
+
+
+async def clear_project_image(project_id: str):
+    try:
+        object_id = ObjectId(project_id)
+    except InvalidId:
+        return False
+
+    result = await database.database["projects"].update_one(
+        {"_id": object_id},
+        {"$unset": {
+            "image_url": "",
+            "cloudinary_public_id": ""
+        }}
+    )
+
+    return result.matched_count > 0

@@ -1,6 +1,6 @@
 import "../styles/sections.css";
 
-function ProjectsSection({ projects }) {
+function ProjectsSection({ projects, title }) {
   // Hide the whole section when there are no projects
   if (!projects || projects.length === 0) {
     return null;
@@ -8,11 +8,22 @@ function ProjectsSection({ projects }) {
 
   return (
     <section id="projects" className="glass-panel portfolio-section">
-      <h2 className="section-title">Projects</h2>
+      <h2 className="section-title">{title}</h2>
 
       <div className="projects-grid">
         {projects.map((project) => (
           <article key={project.id} className="project-card">
+            {project.image_url && (
+              <div className="project-cover-wrap">
+                <img
+                  className="project-cover"
+                  src={project.image_url}
+                  alt={`${project.title} screenshot`}
+                  loading="lazy"
+                />
+              </div>
+            )}
+
             <div className="project-card-header">
               <h3 className="project-title">{project.title}</h3>
               {project.featured && <span className="project-featured">Featured</span>}

@@ -7,15 +7,16 @@ const NAV_ITEMS = [
   { label: "Overview", path: "/admin/dashboard", ready: true },
   { label: "Hero", path: "/admin/hero", ready: true },
   { label: "About", path: "/admin/about", ready: true },
+  { label: "Sections", path: "/admin/sections", ready: true },
   { label: "Visitors", path: "/admin/visitors", ready: true },
   { label: "Messages", path: "/admin/messages", ready: true },
   { label: "Projects", path: "/admin/projects", ready: true },
   { label: "Skills", path: "/admin/skills", ready: true },
   { label: "Education", path: "/admin/education", ready: true },
   { label: "Experience", path: "/admin/experience", ready: true },
-  { label: "Certifications", ready: false },
+  { label: "Certifications", path: "/admin/certifications", ready: true },
   { label: "Achievements", path: "/admin/achievements", ready: true },
-  { label: "Resume", ready: false },
+  { label: "Resume", path: "/admin/resume", ready: true },
   { label: "Contact", path: "/admin/contact", ready: true },
 ];
 

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status, Query
+from fastapi import APIRouter, HTTPException, status, Query, UploadFile, File
 
 from app.db import database
 from app.schemas.project import (
@@ -13,7 +13,7 @@ from app.schemas.project import (
 from bson import ObjectId
 from bson.errors import InvalidId
 from fastapi import HTTPException
-from app.services import project_service
+from app.services import project_service, cloudinary_service
 
 from fastapi import Depends
 from app.core.dependencies import get_current_admin
@@ -167,6 +167,8 @@ async def delete_project(
     project_id: str,
     admin_id: str = Depends(get_current_admin)
 ):
+    project = await project_service.get_project_by_id(project_id)
+
     deleted = await project_service.delete_project(project_id)
 
     if not deleted:
@@ -175,7 +177,87 @@ async def delete_project(
             detail="Project not found"
         )
 
+    if project and project.get("cloudinary_public_id"):
+        try:
+            await cloudinary_service.delete_image(
+                project["cloudinary_public_id"]
+            )
+        except Exception:
+            pass
+
     return {
         "message": "Project deleted successfully",
+        "project_id": project_id
+    }
+
+
+# Upload or replace the project's screenshot
+@router.put("/{project_id}/image")
+async def upload_project_image(
+    project_id: str,
+    file: UploadFile = File(...),
+    admin_id: str = Depends(get_current_admin)
+):
+    project = await project_service.get_project_by_id(project_id)
+
+    if project is None:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    try:
+        uploaded = await cloudinary_service.upload_image(
+            file,
+            folder="developer-portfolio/projects"
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+    finally:
+        await file.close()
+
+    updated = await project_service.set_project_image(
+        project_id,
+        uploaded["secure_url"],
+        uploaded["public_id"]
+    )
+
+    if not updated:
+        await cloudinary_service.delete_image(uploaded["public_id"])
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    old_public_id = project.get("cloudinary_public_id")
+    if old_public_id:
+        try:
+            await cloudinary_service.delete_image(old_public_id)
+        except Exception:
+            pass
+
+    return {
+        "message": "Project image uploaded successfully",
+        "image_url": uploaded["secure_url"]
+    }
+
+
+# Remove the project's screenshot
+@router.delete("/{project_id}/image")
+async def remove_project_image(
+    project_id: str,
+    admin_id: str = Depends(get_current_admin)
+):
+    project = await project_service.get_project_by_id(project_id)
+
+    if project is None:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    if project.get("cloudinary_public_id"):
+        try:
+            await cloudinary_service.delete_image(
+                project["cloudinary_public_id"]
+            )
+        except Exception:
+            pass
+
+    await project_service.clear_project_image(project_id)
+
+    return {
+        "message": "Project image removed",
         "project_id": project_id
     }

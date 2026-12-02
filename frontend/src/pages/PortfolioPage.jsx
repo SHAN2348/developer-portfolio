@@ -107,13 +107,15 @@ function PortfolioPage() {
     loadPortfolioData();
   }, []);
 
+  // The sections list holds only published sections, so a record means "shown"
   const heroSection = findSectionByType(sections, "hero");
-  const heroName = heroSection?.content?.name || "";
   const aboutSection = findSectionByType(sections, "about");
+  const isShown = (type) => findSectionByType(sections, type) !== null;
+  const titleOf = (type) => findSectionByType(sections, type)?.title || "";
 
   return (
     <div id="top">
-      <Navbar visitorName={visitorName} />
+      <Navbar visitorName={visitorName} sections={sections} />
       <main className="portfolio-main">
         <HeroSection visitorName={visitorName} section={heroSection} />
 
@@ -121,40 +123,59 @@ function PortfolioPage() {
           <AboutSection section={aboutSection} />
         </RevealOnScroll>
 
-        <RevealOnScroll>
-          <ProjectsSection projects={projects} />
-        </RevealOnScroll>
+        {isShown("projects") && (
+          <RevealOnScroll>
+            <ProjectsSection projects={projects} title={titleOf("projects")} />
+          </RevealOnScroll>
+        )}
 
-        <RevealOnScroll>
-          <SkillsSection skills={skills} />
-        </RevealOnScroll>
+        {isShown("skills") && (
+          <RevealOnScroll>
+            <SkillsSection skills={skills} title={titleOf("skills")} />
+          </RevealOnScroll>
+        )}
 
-        <RevealOnScroll>
-          <EducationSection education={education} />
-        </RevealOnScroll>
+        {isShown("education") && (
+          <RevealOnScroll>
+            <EducationSection education={education} title={titleOf("education")} />
+          </RevealOnScroll>
+        )}
 
-        <RevealOnScroll>
-          <ExperienceSection experiences={experience} />
-        </RevealOnScroll>
+        {isShown("experience") && (
+          <RevealOnScroll>
+            <ExperienceSection experiences={experience} title={titleOf("experience")} />
+          </RevealOnScroll>
+        )}
 
-        <RevealOnScroll>
-          <CertificationsSection certifications={certifications} />
-        </RevealOnScroll>
+        {isShown("certifications") && (
+          <RevealOnScroll>
+            <CertificationsSection
+              certifications={certifications}
+              title={titleOf("certifications")}
+            />
+          </RevealOnScroll>
+        )}
 
-        <RevealOnScroll>
-          <AchievementsSection achievements={achievements} />
-        </RevealOnScroll>
+        {isShown("achievements") && (
+          <RevealOnScroll>
+            <AchievementsSection achievements={achievements} title={titleOf("achievements")} />
+          </RevealOnScroll>
+        )}
 
-        <RevealOnScroll>
-          <ResumeSection resumes={resumes} />
-        </RevealOnScroll>
+        {isShown("resume") && (
+          <RevealOnScroll>
+            <ResumeSection resumes={resumes} title={titleOf("resume")} />
+          </RevealOnScroll>
+        )}
 
-        <RevealOnScroll>
-          <ContactSection contact={contact} />
-        </RevealOnScroll>
+        {isShown("contact") && (
+          <RevealOnScroll>
+            <ContactSection contact={contact} title={titleOf("contact")} />
+          </RevealOnScroll>
+        )}
       </main>
 
-      <SiteFooter contact={contact} name={heroName} />
+      <SiteFooter contact={contact} name={heroSection?.content?.name || ""} />
     </div>
   );
 }

@@ -15,6 +15,10 @@ import SingleSectionEditor from "./components/admin/SingleSectionEditor";
 import { heroEditor } from "./config/adminEditors/heroEditor";
 import { aboutEditor } from "./config/adminEditors/aboutEditor";
 import { projectsEditor } from "./config/adminEditors/projectsEditor";
+import AdminPdfCollectionPage from "./components/admin/AdminPdfCollectionPage";
+import { certificationsEditor } from "./config/adminEditors/certificationsEditor";
+import { resumesEditor } from "./config/adminEditors/resumesEditor";
+import AdminSectionsPage from "./pages/AdminSectionsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import DepthBackground from "./components/common/DepthBackground";
 
@@ -59,6 +63,15 @@ function App() {
                   path="/admin/projects"
                   element={<AdminCollectionPage config={projectsEditor} />}
                 />
+                <Route
+                  path="/admin/certifications"
+                  element={<AdminPdfCollectionPage config={certificationsEditor} />}
+                />
+                <Route
+                  path="/admin/resume"
+                  element={<AdminPdfCollectionPage config={resumesEditor} />}
+                />
+                <Route path="/admin/sections" element={<AdminSectionsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

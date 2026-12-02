@@ -1,9 +1,12 @@
+import ProjectImageControl from "../../components/admin/ProjectImageControl";
+
 export const projectsEditor = {
   title: "Projects",
   subtitle: "Projects shown in your Projects section. Saved changes appear right away.",
   basePath: "/projects",
   listPath: "/projects/?limit=100",
   listKey: "projects",
+  ExtraControl: ProjectImageControl,
   idKey: "id",
   primaryLabel: (record) => record.title,
   secondaryLabel: (record) =>

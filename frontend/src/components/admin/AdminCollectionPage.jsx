@@ -70,6 +70,7 @@ function AdminCollectionPage({ config }) {
   const [isSaving, setIsSaving] = useState(false);
   const [notice, setNotice] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
+    const selectedRecord = records.find((record) => record.id === selectedId) || null;
 
   useEffect(() => {
     async function loadRecords() {
@@ -270,7 +271,14 @@ function AdminCollectionPage({ config }) {
                 </button>
               )}
             </div>
-          </form>
+                   </form>
+
+          {config.ExtraControl && selectedRecord && (
+            <config.ExtraControl
+              record={selectedRecord}
+              onChanged={() => setReloadKey((key) => key + 1)}
+            />
+          )}
         </div>
       </section>
     </AdminLayout>
