@@ -1,4 +1,6 @@
 import "../styles/sections.css";
+import folderStackImg from "../assets/3d/folder-stack.webp";
+import codeWindowsImg from "../assets/3d/code-windows.webp";
 
 function ProjectsSection({ projects, title }) {
   // Hide the whole section when there are no projects
@@ -7,7 +9,9 @@ function ProjectsSection({ projects, title }) {
   }
 
   return (
-    <section id="projects" className="glass-panel portfolio-section">
+    <section id="projects" className="glass-panel portfolio-section section-decor">
+      <img src={folderStackImg} alt="" aria-hidden="true" className="side-decor decor-left decor-float" />
+      <img src={codeWindowsImg} alt="" aria-hidden="true" className="side-decor decor-right-bottom decor-float-delayed" />
       <h2 className="section-title">{title}</h2>
 
       <div className="projects-grid">

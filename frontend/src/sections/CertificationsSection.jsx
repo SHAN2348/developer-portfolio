@@ -1,4 +1,5 @@
 import "../styles/sections.css";
+import certificateImg from "../assets/3d/certificate.webp";
 
 function CertificationsSection({ certifications, title }) {
   // Hide the whole section until real certifications exist
@@ -10,7 +11,8 @@ function CertificationsSection({ certifications, title }) {
   const sorted = [...certifications].sort((a, b) => a.display_order - b.display_order);
 
   return (
-    <section id="certifications" className="glass-panel portfolio-section">
+    <section id="certifications" className="glass-panel portfolio-section section-decor">
+      <img src={certificateImg} alt="" aria-hidden="true" className="side-decor decor-right-top decor-float-delayed" />
       <h2 className="section-title">{title}</h2>
 
       <div className="certifications-list">

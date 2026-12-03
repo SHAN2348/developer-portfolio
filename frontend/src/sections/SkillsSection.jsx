@@ -1,4 +1,5 @@
 import "../styles/sections.css";
+import aiBadgeImg from "../assets/3d/ai-badge.webp";
 
 // Group skills by category, keeping the order set by display_order
 function groupByCategory(skills) {
@@ -23,7 +24,8 @@ function SkillsSection({ skills, title }) {
   const groups = groupByCategory(skills);
 
   return (
-    <section id="skills" className="glass-panel portfolio-section">
+    <section id="skills" className="glass-panel portfolio-section section-decor">
+      <img src={aiBadgeImg} alt="" aria-hidden="true" className="side-decor decor-left decor-float-delayed" />
       <h2 className="section-title">{title}</h2>
 
       <div className="skills-groups">

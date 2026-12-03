@@ -1,4 +1,6 @@
 import "../styles/sections.css";
+import binaryCloudImg from "../assets/3d/binary-cloud.webp";
+import codeWindowsImg from "../assets/3d/code-windows.webp";
 
 // Show "Present" for ongoing roles; otherwise show the saved end date.
 // Dates are shown exactly as saved, because the backend stores them as plain text.
@@ -18,7 +20,9 @@ function ExperienceSection({ experiences, title }) {
   const sorted = [...experiences].sort((a, b) => a.display_order - b.display_order);
 
   return (
-    <section id="experience" className="glass-panel portfolio-section">
+    <section id="experience" className="glass-panel portfolio-section section-decor">
+      <img src={binaryCloudImg} alt="" aria-hidden="true" className="side-decor decor-right-top decor-float" />
+      <img src={codeWindowsImg} alt="" aria-hidden="true" className="side-decor decor-right-bottom decor-float-delayed" />
       <h2 className="section-title">{title}</h2>
 
       <ol className="timeline">

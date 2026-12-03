@@ -1,4 +1,5 @@
 import "../styles/sections.css";
+import resumeDocImg from "../assets/3d/resume-doc.webp";
 
 function ResumeSection({ resumes, title }) {
   // Hide the whole section until a resume is published
@@ -11,7 +12,8 @@ function ResumeSection({ resumes, title }) {
   const primary = sorted[0];
 
   return (
-    <section id="resume" className="glass-panel portfolio-section">
+    <section id="resume" className="glass-panel portfolio-section section-decor">
+      <img src={resumeDocImg} alt="" aria-hidden="true" className="side-decor decor-left decor-float" />
       <h2 className="section-title">{title}</h2>
 
       <div className="certification-item">
