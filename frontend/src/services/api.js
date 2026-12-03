@@ -2,7 +2,11 @@ import axios from "axios";
 
 // Backend address. Local development uses the FastAPI server on port 8000.
 // Replace this with your production backend URL when deploying.
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+// Local development uses the local backend. The deployed site uses Render.
+const API_BASE_URL =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://127.0.0.1:8000/api"
+    : "https://developer-portfolio-f8r5.onrender.com/api";
 
 // One shared Axios client used by the whole frontend.
 const api = axios.create({
